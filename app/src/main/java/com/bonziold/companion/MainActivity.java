@@ -186,17 +186,9 @@ public final class MainActivity extends Activity {
         }catch(RuntimeException e){status.setText("Brightness could not be changed.");return false;}
     }
     private void confirmPower(){
-        new AlertDialog.Builder(this).setTitle("Open Android power menu?")
-            .setMessage("Save anything you are working on. Bonzi can open the system power menu, but you must choose Restart yourself.")
-            .setNegativeButton("Cancel",null).setPositiveButton("Open power menu",(d,w)->{
-                if(PowerMenuService.openMenu()) return;
-                new AlertDialog.Builder(this).setTitle("Optional power menu access")
-                    .setMessage("Enable BonziOld power menu under Accessibility to let Bonzi open the power menu. This service does not read the screen, inspect other apps, or perform gestures. Without it, use your phone's physical power controls.")
-                    .setNegativeButton("Not now",null).setPositiveButton("Open Accessibility",(a,b)->{
-                        try{startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));}
-                        catch(RuntimeException e){status.setText("Use your phone's power button to open the restart menu.");}
-                    }).show();
-            }).show();
+        new AlertDialog.Builder(this).setTitle("Restart your phone")
+            .setMessage("For your security, BonziOld does not use Accessibility access to control system power. To restart, hold your phone's physical power button (or use your device's power menu), then choose Restart.")
+            .setPositiveButton("Got it",null).show();
     }
     private void sendTyped(){String s=input.getText().toString().trim();if(s.isEmpty())return;input.setText("");handleMessage(s);}
     private void handleMessage(String text){
