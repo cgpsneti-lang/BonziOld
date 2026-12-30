@@ -6,6 +6,8 @@ on:
 concurrency:
   group: bonziold-android-${{ github.ref }}
   cancel-in-progress: false
+permissions:
+  contents: read
 jobs:
   apk:
     runs-on: ubuntu-24.04
