@@ -81,6 +81,7 @@ public final class MainActivity extends Activity {
         setContentView(scroll);
         root.addView(label("BonziOld",32,INK,true));
         root.addView(label("Your little Android companion",15,MUTED,false));gap(root,16);
+        LinearLayout mod=card();title(mod,"BonziOld Mod Menu");mod.addView(label("Apps · Games · Voice · Actions · Support",13,MUTED,false));gap(mod,9);mod.addView(button("Open Mod Menu",true,this::openModMenu),new LinearLayout.LayoutParams(-1,dp(50)));gap(root,12);
         LinearLayout hero=card();
         BonziView preview=new BonziView(this);hero.addView(preview,new LinearLayout.LayoutParams(-1,dp(175)));preview.setOnClickListener(v->PetState.act("wave",4500));
         overlayStatus=label("Floating pet is hidden",14,MUTED,true);overlayStatus.setGravity(Gravity.CENTER);
@@ -146,6 +147,7 @@ public final class MainActivity extends Activity {
         if(pendingShow){pendingShow=false;if(Settings.canDrawOverlays(this))showPet();else status.setText("Overlay permission not granted. Bonzi can still talk here.");}
         refreshControls();
     }
+    private void openModMenu(){try{startActivity(new Intent(this,ModMenuActivity.class));}catch(RuntimeException e){status.setText("Mod Menu could not be opened.");}}
     private void showPet(){
         if(!Settings.canDrawOverlays(this)){
             new AlertDialog.Builder(this).setTitle("Let Bonzi float over your apps")
