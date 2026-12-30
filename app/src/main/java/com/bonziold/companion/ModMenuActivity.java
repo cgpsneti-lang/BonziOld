@@ -33,7 +33,7 @@ public final class ModMenuActivity extends Activity {
         section("ACTIONS");item("Make Bonzi dance","Play a dance animation",()->{PetState.act("dance",8000);toast("Bonzi is dancing!");});
         item("Flap wings","Make Bonzi flap",()->{PetState.act("wave",5000);toast("Flap flap!");});
         item("Scary game flashlight","Ask before starting; Stop switches the torch off",this::scaryIntro);
-        section("VOICE");item("Test Bonzi's voice","Hear a spoken greeting",()->{android.speech.tts.TextToSpeech t=new android.speech.tts.TextToSpeech(this,r->{if(r==android.speech.tts.TextToSpeech.SUCCESS){tSpeak(t);}});});
+        section("VOICE");item("Test Bonzi's voice","Hear a spoken greeting",()->{final android.speech.tts.TextToSpeech[] holder=new android.speech.tts.TextToSpeech[1];holder[0]=new android.speech.tts.TextToSpeech(this,r->{if(r==android.speech.tts.TextToSpeech.SUCCESS){tSpeak(holder[0]);}});});
         item("Voice settings","Choose your phone's speech voice and engine",()->{try{startActivity(new Intent("com.android.settings.TTS_SETTINGS"));}catch(Exception e){toast("Open Android Settings → Text-to-speech output.");}});
         section("SUPPORT");item("Support BonziOld","Open the BonziOld HTML support page",()->startActivity(new Intent(this,SupportActivity.class)));
         item("Back to BonziOld","Return to the companion",()->finish());
