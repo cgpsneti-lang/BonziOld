@@ -12,7 +12,7 @@ public final class PetService extends Service {
     public static volatile boolean active=false;
     private WindowManager manager;
     private WindowManager.LayoutParams params;
-    private BonziView pet;
+    private BonziView pet;\n    private ModMenuOverlay menu;
     private final Handler handler=new Handler(Looper.getMainLooper());
     private float direction=1;
     private boolean dragging=false;
@@ -43,13 +43,13 @@ public final class PetService extends Service {
         manager=(WindowManager)getSystemService(WINDOW_SERVICE);
         NotificationManager nm=getSystemService(NotificationManager.class);
         nm.createNotificationChannel(new NotificationChannel("bonziold","BonziOld companion",NotificationManager.IMPORTANCE_LOW));
-        Intent open=new Intent(this,ModMenuActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        Intent open=new Intent(this,MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         PendingIntent control=PendingIntent.getActivity(this,10,open,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
         PendingIntent stop=PendingIntent.getService(this,11,new Intent(this,PetService.class).setAction(STOP),PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
         Notification n=new Notification.Builder(this,"bonziold")
             .setSmallIcon(android.R.drawable.ic_menu_myplaces)
             .setContentTitle("BonziOld is with you")
-            .setContentText("Tap to open controls or hide your companion.")
+            .setContentText("Tap Bonzi to open the floating Mod Menu.")
             .setContentIntent(control)
             .addAction(new Notification.Action.Builder(android.R.drawable.ic_menu_close_clear_cancel,"Hide",stop).build())
             .setOngoing(true).build();
@@ -76,7 +76,7 @@ public final class PetService extends Service {
                     return true;
                 case MotionEvent.ACTION_UP:
                     dragging=false;resumeAt=SystemClock.uptimeMillis()+3000;
-                    if(!moved){v.performClick();try{startActivity(new Intent(this,MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_SINGLE_TOP));}catch(RuntimeException ignored){}}
+                    if(!moved){v.performClick();if(menu==null)menu=new ModMenuOverlay(this);menu.show();}
                     return true;
                 case MotionEvent.ACTION_CANCEL:dragging=false;return true;
                 default:return true;
@@ -86,7 +86,7 @@ public final class PetService extends Service {
         return START_NOT_STICKY;
     }
     @Override public void onDestroy(){
-        handler.removeCallbacksAndMessages(null);
+        handler.removeCallbacksAndMessages(null);\n        if(menu!=null){menu.hide();menu=null;}
         if(pet!=null){pet.animate(false);try{manager.removeView(pet);}catch(RuntimeException ignored){}pet=null;}
         active=false;stopForeground(STOP_FOREGROUND_REMOVE);super.onDestroy();
     }
