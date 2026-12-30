@@ -31,7 +31,7 @@ final class ModMenuOverlay {
         root.addView(head);TextView hint=label("Floating control panel · drag header to move",11);hint.setTextColor(0xffb6d2bf);root.addView(hint);
         ScrollView scroll=new ScrollView(service);body=new LinearLayout(service);body.setOrientation(1);body.setPadding(0,dp(8),0,0);scroll.addView(body);root.addView(scroll,new LinearLayout.LayoutParams(-1,dp(410)));
         panel=root;params=new WindowManager.LayoutParams(dp(320),dp(500),WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL|WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,PixelFormat.TRANSLUCENT);params.gravity=Gravity.CENTER;
-        head.setOnTouchListener(new View.OnTouchListener(){float sx,sy;int ox,oy;public boolean onTouch(View v,MotionEvent e){if(e.getAction()==0){sx=e.getRawX();sy=e.getRawY();ox=params.x;oy=params.y;return true;}if(e.getAction()==2){params.x=ox+(int)(e.getRawX()-sx);params.y=oy+(int)(e.getRawY()-sy);try{wm.updateViewLayout(panel,params);}catch(Exception ignored){}return true;}return true;}});
+        title.setOnTouchListener(new View.OnTouchListener(){float sx,sy;int ox,oy;public boolean onTouch(View v,MotionEvent e){if(e.getAction()==0){sx=e.getRawX();sy=e.getRawY();ox=params.x;oy=params.y;return true;}if(e.getAction()==2){params.x=ox+(int)(e.getRawX()-sx);params.y=oy+(int)(e.getRawY()-sy);try{wm.updateViewLayout(panel,params);}catch(Exception ignored){}return true;}return true;}});
         menuPage();
         try{wm.addView(panel,params);}catch(Exception e){panel=null;}
     }
@@ -53,12 +53,13 @@ final class ModMenuOverlay {
     }
     private void gameNotice(String title,String msg){body.removeAllViews();section(title);TextView t=label(msg,14);body.addView(t);body.addView(button("Back to Mod Menu",this::menuPage));}
     private void ticTacToe(){
-        body.removeAllViews();section("TIC-TAC-TOE · X STARTS");
+        body.removeAllViews();section("YOU ARE X  ·  BONZI IS O");
         final String[] cells=new String[9];Arrays.fill(cells,"");final boolean[] x={true};final Button[] buttons=new Button[9];
         GridLayout grid=new GridLayout(service);grid.setColumnCount(3);
-        for(int i=0;i<9;i++){final int k=i;Button b=button(" ",()->{if(!cells[k].isEmpty())return;cells[k]=x[0]?"X":"O";bSet(buttons[k],cells[k]);if(winner(cells)){section(cells[k]+" WINS!");}else if(Arrays.stream(cells).allMatch(z->!z.isEmpty())){section("IT'S A DRAW!");}else x[0]=!x[0];});buttons[i]=b;GridLayout.LayoutParams p=new GridLayout.LayoutParams();p.width=dp(82);p.height=dp(70);grid.addView(b,p);}
+        for(int i=0;i<9;i++){final int k=i;Button b=button(" ",()->{if(!cells[k].isEmpty())return;cells[k]=x[0]?"X":"O";bSet(buttons[k],cells[k]);if(winner(cells)){section(cells[k]+" WINS!");return;}if(Arrays.stream(cells).allMatch(z->!z.isEmpty())){section("DRAW!");return;}int ai=chooseMove(cells);if(ai>=0){cells[ai]="O";bSet(buttons[ai],"O");if(winner(cells))section("BONZI WINS!");else if(Arrays.stream(cells).allMatch(z->!z.isEmpty()))section("DRAW!");}});buttons[i]=b;GridLayout.LayoutParams p=new GridLayout.LayoutParams();p.width=dp(82);p.height=dp(70);grid.addView(b,p);}
         body.addView(grid);body.addView(button("New Game",this::ticTacToe));body.addView(button("Back to Mod Menu",this::menuPage));
     }
+    private int chooseMove(String[] c){int[][] lines={{0,1,2},{3,4,5},{6,7,8},{0,3,6},{1,4,7},{2,5,8},{0,4,8},{2,4,6}};for(String mark:new String[]{"O","X"})for(int[] line:lines){int count=0,empty=-1;for(int k:line){if(mark.equals(c[k]))count++;else if(c[k].isEmpty())empty=k;}if(count==2&&empty>=0)return empty;}if(c[4].isEmpty())return 4;for(int k:new int[]{0,2,6,8,1,3,5,7})if(c[k].isEmpty())return k;return -1;}
     private void bSet(Button b,String s){b.setText(s);}
     private boolean winner(String[] c){int[][] w={{0,1,2},{3,4,5},{6,7,8},{0,3,6},{1,4,7},{2,5,8},{0,4,8},{2,4,6}};for(int[] a:w)if(!c[a[0]].isEmpty()&&c[a[0]].equals(c[a[1]])&&c[a[1]].equals(c[a[2]]))return true;return false;}
     private void memory(){
