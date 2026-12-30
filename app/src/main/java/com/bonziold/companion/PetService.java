@@ -43,7 +43,7 @@ public final class PetService extends Service {
         manager=(WindowManager)getSystemService(WINDOW_SERVICE);
         NotificationManager nm=getSystemService(NotificationManager.class);
         nm.createNotificationChannel(new NotificationChannel("bonziold","BonziOld companion",NotificationManager.IMPORTANCE_LOW));
-        Intent open=new Intent(this,MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        Intent open=new Intent(this,ModMenuActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         PendingIntent control=PendingIntent.getActivity(this,10,open,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
         PendingIntent stop=PendingIntent.getService(this,11,new Intent(this,PetService.class).setAction(STOP),PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
         Notification n=new Notification.Builder(this,"bonziold")
