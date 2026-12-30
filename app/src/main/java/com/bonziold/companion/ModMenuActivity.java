@@ -28,7 +28,7 @@ public final class ModMenuActivity extends Activity {
     private void build(){
         ScrollView sc=new ScrollView(this);sc.setBackgroundColor(bg);list=new LinearLayout(this);list.setOrientation(1);list.setPadding(dp(18),dp(22),dp(18),dp(28));sc.addView(list);setContentView(sc);
         list.addView(text("BONZIOLD  /  MOD MENU",25));list.addView(text("Your companion control centre",14));space(18);
-        section("APPS");item("TikTok","Open TikTok on this device",this::openTikTok);item("Internet search","Search the web with Bonzi",this::searchWeb);
+        section("QUICK PLAY");item("Tic-Tac-Toe","Play X and O with a friend",this::ticTacToe);item("Internet search","Search the web with Bonzi",this::searchWeb);
         section("GAMES");item("Games","Carrom Board • Tic-Tac-Toe • Memory Match • Scary Game",this::games);
         section("ACTIONS");item("Make Bonzi dance","Play a dance animation",()->{PetState.act("dance",8000);toast("Bonzi is dancing!");});
         item("Flap wings","Make Bonzi flap",()->{PetState.act("wave",5000);toast("Flap flap!");});
@@ -43,7 +43,6 @@ public final class ModMenuActivity extends Activity {
     private void section(String s){space(14);TextView t=text(s,13);t.setTextColor(0xff8fe3ae);list.addView(t);space(7);}
     private void item(String title,String sub,Runnable action){LinearLayout card=new LinearLayout(this);card.setOrientation(1);card.setPadding(dp(15),dp(12),dp(15),dp(12));GradientDrawable d=new GradientDrawable();d.setColor(panel);d.setCornerRadius(dp(15));card.setBackground(d);TextView a=text(title,17);a.setTypeface(null,1);card.addView(a);TextView b=text(sub,12);b.setTextColor(0xffb8cbbd);card.addView(b);LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.bottomMargin=dp(8);list.addView(card,p);card.setOnClickListener(v->action.run());}
     private void toast(String s){Toast.makeText(this,s,Toast.LENGTH_SHORT).show();}
-    private void openTikTok(){Intent i=getPackageManager().getLaunchIntentForPackage("com.zhiliaoapp.musically");if(i==null)i=getPackageManager().getLaunchIntentForPackage("com.ss.android.ugc.trill");if(i==null)i=new Intent(Intent.ACTION_VIEW,Uri.parse("https://www.tiktok.com/"));try{startActivity(i);}catch(Exception e){toast("TikTok could not be opened.");}}
     private void searchWeb(){EditText q=new EditText(this);q.setSingleLine(true);q.setHint("What should Bonzi search for?");new AlertDialog.Builder(this).setTitle("Search the internet").setView(q).setNegativeButton("Cancel",null).setPositiveButton("Search",(d,w)->{String s=q.getText().toString().trim();if(!s.isEmpty())try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://www.google.com/search?q="+Uri.encode(s))));}catch(Exception e){toast("No browser is available.");}}).show();}
     private void games(){String[] g={"Carrom Board","Tic-Tac-Toe","Memory Match","Scary Game"};new AlertDialog.Builder(this).setTitle("BonziOld Games").setItems(g,(d,n)->{if(n==0)carrom();if(n==1)ticTacToe();if(n==2)memory();if(n==3)scaryIntro();}).show();}
     private void carrom(){new AlertDialog.Builder(this).setTitle("Carrom Board").setMessage("Mini carrom: drag the striker and release to shoot. Aim for the coins and the centre pocket.").setView(new CarromBoard(this)).setPositiveButton("Close",null).show();}
