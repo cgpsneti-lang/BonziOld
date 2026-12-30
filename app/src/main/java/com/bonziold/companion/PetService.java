@@ -12,7 +12,8 @@ public final class PetService extends Service {
     public static volatile boolean active=false;
     private WindowManager manager;
     private WindowManager.LayoutParams params;
-    private BonziView pet;\n    private ModMenuOverlay menu;
+    private BonziView pet;
+    private ModMenuOverlay menu;
     private final Handler handler=new Handler(Looper.getMainLooper());
     private float direction=1;
     private boolean dragging=false;
@@ -86,7 +87,8 @@ public final class PetService extends Service {
         return START_NOT_STICKY;
     }
     @Override public void onDestroy(){
-        handler.removeCallbacksAndMessages(null);\n        if(menu!=null){menu.hide();menu=null;}
+        handler.removeCallbacksAndMessages(null);
+        if(menu!=null){menu.hide();menu=null;}
         if(pet!=null){pet.animate(false);try{manager.removeView(pet);}catch(RuntimeException ignored){}pet=null;}
         active=false;stopForeground(STOP_FOREGROUND_REMOVE);super.onDestroy();
     }
