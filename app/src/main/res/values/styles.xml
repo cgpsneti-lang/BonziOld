@@ -1,0 +1,12 @@
+<resources>
+    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">#E8F0E4</item>
+        <item name="android:navigationBarColor">#E8F0E4</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:colorAccent">#28704C</item>
+        <item name="android:windowBackground">#E8F0E4</item>
+    </style>
+    <string name="power_service_description">Optional: open the Android power menu only when you request it. BonziOld does not inspect or record screen content, gestures, or other apps.</string>
+</resources>
