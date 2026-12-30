@@ -49,7 +49,7 @@ final class ModMenuOverlay {
         add("Rest","Let Bonzi rest",()->PetState.act("rest",0));
         section("TOOLS");
         add("Internet search","Search the web",()->{try{service.startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://www.google.com")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));}catch(Exception ignored){}});
-        add("Voice test","Hear Bonzi speak",()->{android.speech.tts.TextToSpeech t=new android.speech.tts.TextToSpeech(service,x->{if(x==android.speech.tts.TextToSpeech.SUCCESS)t.speak("Hello! I'm Bonzi. Let's play!",android.speech.tts.TextToSpeech.QUEUE_FLUSH,null,"bonzi-menu");});});
+        add("Voice test","Hear Bonzi speak",()->{final android.speech.tts.TextToSpeech[] voice=new android.speech.tts.TextToSpeech[1];voice[0]=new android.speech.tts.TextToSpeech(service,x->{if(x==android.speech.tts.TextToSpeech.SUCCESS&&voice[0]!=null)voice[0].speak("Hello! I'm Bonzi. Let's play!",android.speech.tts.TextToSpeech.QUEUE_FLUSH,null,"bonzi-menu");});});
     }
     private void gameNotice(String title,String msg){body.removeAllViews();section(title);TextView t=label(msg,14);body.addView(t);body.addView(button("Back to Mod Menu",this::menuPage));}
     private void ticTacToe(){
@@ -66,7 +66,7 @@ final class ModMenuOverlay {
         body.removeAllViews();section("MEMORY MATCH");
         final String[] vals={"🍋","🐸","⭐","🍎","🐸","🍋","⭐","🍎"};final boolean[] open=new boolean[8],done=new boolean[8];final int[] first={-1};
         GridLayout g=new GridLayout(service);g.setColumnCount(4);
-        for(int i=0;i<8;i++){final int k=i;Button b=button("?",()->{if(open[k]||done[k])return;open[k]=true;b.setText(vals[k]);if(first[0]<0)first[0]=k;else{int f=first[0];if(vals[f].equals(vals[k]))done[f]=done[k]=true;else new Handler().postDelayed(()->{open[f]=open[k]=false;((Button)g.getChildAt(f)).setText("?");b.setText("?");},700);first[0]=-1;}});GridLayout.LayoutParams p=new GridLayout.LayoutParams();p.width=dp(68);p.height=dp(64);g.addView(b,p);}
+        for(int i=0;i<8;i++){final int k=i;final Button[] tile=new Button[1];tile[0]=button("?",()->{if(open[k]||done[k])return;open[k]=true;tile[0].setText(vals[k]);if(first[0]<0)first[0]=k;else{int f=first[0];if(vals[f].equals(vals[k]))done[f]=done[k]=true;else new Handler().postDelayed(()->{open[f]=open[k]=false;((Button)g.getChildAt(f)).setText("?");tile[0].setText("?");},700);first[0]=-1;}});GridLayout.LayoutParams p=new GridLayout.LayoutParams();p.width=dp(68);p.height=dp(64);g.addView(tile[0],p);}
         body.addView(g);body.addView(button("Back to Mod Menu",this::menuPage));
     }
 }
